@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaliGMP Institute - cGMP Compliance Experts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="Favicon.png" type="image/png">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        // Initialize EmailJS with your Public Key
+        (function() {
+            emailjs.init("GO9kvOg3XpgFdIK1B"); // Replace with your EmailJS Public Key
+        })();
+    </script>
+    <style>
+        /* Base Styles & Color Scheme - EXACT from reference website */
+        :root {
+            --primary-blue: #0a3d6d;
+            --secondary-blue: #1a5a9a;
+            --accent-teal: #0d9488;
+            --light-blue: #e6f2ff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #495057;
+            --text-color: #333333;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --header-gradient: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* EXACT FONT STYLES from reference website */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Source Sans Pro', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* UPDATED: Enhanced Header & Navigation */
+        header {
+            background: var(--header-gradient);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0;
+            box-shadow: 0 6px 20px rgba(10, 61, 109, 0.15);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 15px;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Updated: Show both image and text */
+        .logo-image {
+            height: 50px;
+            width: auto;
+            display: block;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text-fallback {
+            display: block;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--white);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-links li {
+            margin-left: 5px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            padding: 20px 25px;
+            position: relative;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.9;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--white);
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-teal);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 80%;
+        }
+
+        .nav-icon {
+            font-size: 14px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            font-size: 20px;
+            color: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 10px 0;
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Hero Section - EXACT from reference */
+        .hero {
+            background: linear-gradient(rgba(10, 61, 109, 0.85), rgba(10, 61, 109, 0.9)), url('https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 700;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+            font-family: 'Inter', sans-serif;
+            opacity: 0.95;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-teal);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sections - EXACT from reference */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 50px;
+            font-size: 32px;
+            font-weight: 600;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--dark-gray);
+            max-width: 800px;
+            margin: 0 auto 60px;
+            font-size: 18px;
+            font-weight: 400;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Why Choose Us - EXACT from reference */
+        .features {
+            background-color: var(--light-gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 22px;
+            font-weight: 600;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .feature-card p {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+        }
+
+        /* Services - EXACT from reference */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-top: 4px solid var(--primary-blue);
+            border-radius: 0 0 8px 8px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            border-top-color: var(--accent-teal);
+        }
+
+        .service-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 20px;
+            font-weight: 600;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .service-card p {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+        }
+
+        /* Industries - EXACT from reference */
+        .industries {
+            background-color: var(--light-gray);
+        }
+
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .industry-item {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .industry-item:hover {
+            background-color: var(--light-blue);
+        }
+
+        .industry-icon {
+            color: var(--primary-blue);
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .industry-item h4 {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        /* Process - EXACT from reference */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            padding: 0 15px;
+            position: relative;
+        }
+
+        .step-number {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 22px;
+            font-weight: bold;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .step h4 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .step p {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+        }
+
+        /* Contact Form - EXACT from reference */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-top: 30px;
+        }
+
+        .contact-info {
+            background-color: var(--light-blue);
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            font-size: 24px;
+            font-weight: 600;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+        }
+
+        /* About Page - EXACT from reference website cgmpconsulting.com */
+        .about-hero {
+            background: linear-gradient(rgba(10, 61, 109, 0.85), rgba(10, 61, 109, 0.9)), url('https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 700;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .about-hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+            font-family: 'Inter', sans-serif;
+            opacity: 0.95;
+        }
+
+        .about-content-section {
+            padding: 80px 0;
+        }
+
+        .about-content-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            font-size: 32px;
+            font-weight: 600;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .about-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .values-section {
+            background-color: var(--light-gray);
+            padding: 80px 0;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .value-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .value-icon {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+
+        .value-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 22px;
+            font-weight: 600;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .expertise-section {
+            padding: 80px 0;
+        }
+
+        .expertise-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .expertise-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .expertise-list li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .expertise-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-teal);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .cta-section {
+            background: var(--header-gradient);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-family: 'Inter', sans-serif;
+            opacity: 0.9;
+        }
+
+        /* Team - EXACT from reference */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-img {
+            height: 200px;
+            background-color: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 60px;
+        }
+
+        .team-info {
+            padding: 25px;
+        }
+
+        .team-info h4 {
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .team-info p {
+            color: var(--accent-teal);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* UPDATED: Enhanced Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0c2d52 100%);
+            color: var(--white);
+            padding: 70px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-teal) 0%, var(--secondary-blue) 100%);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            font-family: 'Source Sans Pro', sans-serif;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-logo-image {
+            height: 50px;
+            width: auto;
+            display: block;
+            margin-right: 15px;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-about {
+            margin-bottom: 25px;
+            opacity: 0.9;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .footer-links h4, .footer-contact h4 {
+            margin-bottom: 30px;
+            font-size: 20px;
+            font-weight: 600;
+            font-family: 'Source Sans Pro', sans-serif;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-links h4::after, .footer-contact h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-teal);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-teal);
+            padding-left: 10px;
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .footer-contact p {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .footer-contact i {
+            margin-right: 15px;
+            color: var(--accent-teal);
+            width: 20px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--white);
+            font-size: 18px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--accent-teal);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 70px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+        }
+
+        .copyright::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--accent-teal) 50%, transparent 100%);
+        }
+
+        /* Page Content Management */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        /* Form feedback styles */
+        .form-feedback {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .form-feedback.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .form-feedback.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn:disabled:hover {
+            background-color: #cccccc;
+        }
+
+        /* Responsive Design - EXACT from reference */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step {
+                margin-bottom: 40px;
+                max-width: 300px;
+            }
+
+            .nav-links a {
+                padding: 20px 15px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: row;
+                align-items: center;
+                padding: 0 15px;
+            }
+            
+            .logo {
+                margin-bottom: 0;
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--header-gradient);
+                flex-direction: column;
+                margin-top: 0;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                width: 100%;
+            }
+            
+            .nav-links a {
+                padding: 15px 20px;
+                margin: 2px 0;
+                border-radius: 6px;
+                justify-content: flex-start;
+            }
+            
+            .nav-links a:hover {
+                background: rgba(255, 255, 255, 0.15);
+            }
+            
+            .nav-links a::after {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-left: auto;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            /* Logo adjustments for mobile */
+            .logo-image {
+                height: 40px;
+            }
+            
+            .logo-text-fallback {
+                font-size: 20px;
+            }
+
+            .footer-container {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .feature-card, .service-card, .contact-info, .contact-form {
+                padding: 25px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+            
+            /* Logo adjustments for small mobile */
+            .logo-image {
+                height: 35px;
+            }
+            
+            .logo-text-fallback {
+                font-size: 18px;
+            }
+
+            .footer-logo {
+                font-size: 24px;
+            }
+
+            .footer-logo-image {
+                height: 35px;
+            }
+
+            .footer-links h4, .footer-contact h4 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- UPDATED: Enhanced Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo" data-page="home">
+                <!-- Base64 encoded logo image -->
+                 <img src="CaliGMP-Logo1.png" alt="CaliGMP Institute" class="logo-image">
+                <div class="logo-text-fallback">CaliGMP Institute</div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="nav-link active" data-page="home">
+                    <i class="fas fa-home nav-icon"></i>Home
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="about">
+                    <i class="fas fa-info-circle nav-icon"></i>About Us
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="contact">
+                    <i class="fas fa-envelope nav-icon"></i>Contact Us
+                </a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Home Page -->
+        <div id="home-page" class="page-content active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <h1>Your cGMP Compliance and Training Partner</h1>
+                    <div class="hero-subtitle">Proud of our 15 year history and focused on your future, delivering expert training in cGMP validation, engineering, audits, and regulatory compliance across FDA-regulated industries.</div>
+                    <p class="hero-description">At CaliGMP Institute, we help FDA-regulated companies meet U.S. and global compliance standards through expert current Good Manufacturing Practice (cGMP) training and consulting.</p>
+                    <a href="#" class="btn" data-page="contact">Schedule a Consultation</a>
+                </div>
+            </section>
+
+            <!-- Why Choose Us Section -->
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">Why Choose CaliGMP Institute?</h2>
+                    <p class="section-subtitle">From large-scale validation projects of multi-million-dollar facilities to developing quality management systems in a one-person company, we provide end-to-end training tailored to your business and industry.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3>Expert Training</h3>
+                            <p>Our seasoned professionals bring deep expertise and problem-solving ability to every training program. We offer scalable bandwidth, meeting your compliance and business objectives.</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h3>Flexible Learning</h3>
+                            <p>We adapt to your needs; our training is available onsite or remote. Your compliance is our commitment to training done right and on schedule.</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Cost-Effective Solutions</h3>
+                            <p>We streamline compliance and engineering training processes, optimizing costs and reducing risks. Our smart solutions save you time and resources — we're your competitive advantage.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Core Services -->
+            <section>
+                <div class="container">
+                    <h2 class="section-title">Our Core Training Programs</h2>
+                    <p class="section-subtitle">With more than 30 certified trainers and consultants, CaliGMP Institute offers comprehensive training in the following areas:</p>
+                    
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <h3>cGMP Fundamentals</h3>
+                            <p>Comprehensive training on current Good Manufacturing Practice regulations and implementation for pharmaceutical and medical device industries.</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <h3>Validation & Qualification</h3>
+                            <p>Hands-on training in equipment qualification (IQ/OQ/PQ), process validation, and cleaning validation protocols and execution.</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <h3>Quality Systems</h3>
+                            <p>Training on developing and maintaining effective quality management systems, documentation practices, and deviation management.</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <h3>FDA Inspection Readiness</h3>
+                            <p>Prepare your team for regulatory inspections with mock audits, documentation review, and response strategy training.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Industries We Serve -->
+            <section class="industries">
+                <div class="container">
+                    <h2 class="section-title">Industries We Serve</h2>
+                    <p class="section-subtitle">We help professionals across a variety of regulated industries achieve cGMP compliance and operational excellence.</p>
+                    
+                    <div class="industries-grid">
+                        <div class="industry-item">
+                            <div class="industry-icon">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                            <h4>Pharmaceuticals</h4>
+                        </div>
+                        
+                        <div class="industry-item">
+                            <div class="industry-icon">
+                                <i class="fas fa-dna"></i>
+                            </div>
+                            <h4>Biologics & Biotechnology</h4>
+                        </div>
+                        
+                        <div class="industry-item">
+                            <div class="industry-icon">
+                                <i class="fas fa-microscope"></i>
+                            </div>
+                            <h4>Cell & Gene Therapy</h4>
+                        </div>
+                        
+                        <div class="industry-item">
+                            <div class="industry-icon">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                            <h4>Medical Device</h4>
+                        </div>
+                        
+                        <div class="industry-item">
+                            <div class="industry-icon">
+                                <i class="fas fa-prescription-bottle"></i>
+                            </div>
+                            <h4>Radiopharmaceuticals</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Process -->
+            <section>
+                <div class="container">
+                    <h2 class="section-title">Our Training Process</h2>
+                    <p class="section-subtitle">We make it easy to enhance your team's compliance knowledge and skills with our structured training approach.</p>
+                    
+                    <div class="process-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h4>Needs Assessment</h4>
+                            <p>We evaluate your team's current knowledge and identify compliance gaps.</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h4>Customized Plan</h4>
+                            <p>We develop a tailored training curriculum based on your specific needs.</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <h4>Interactive Training</h4>
+                            <p>Our certified trainers deliver engaging, practical learning sessions.</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <h4>Assessment & Certification</h4>
+                            <p>We evaluate learning outcomes and provide certificates of completion.</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <h4>Continuous Support</h4>
+                            <p>We offer ongoing resources and support to maintain compliance.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Us Page - EXACT from reference website cgmpconsulting.com -->
+        <div id="about-page" class="page-content">
+            <!-- About Hero -->
+            <section class="about-hero">
+                <div class="container">
+                    <h1>About CaliGMP Institute</h1>
+                    <p>Your Trusted cGMP Compliance and Training Partner</p>
+                </div>
+            </section>
+
+            <!-- About Content -->
+            <section class="about-content-section">
+                <div class="container">
+                    <div class="about-content-container">
+                        <div class="about-text">
+                            <h2>Our Commitment to Excellence</h2>
+                            <p>At CaliGMP Institute, we are dedicated to providing world-class cGMP training and compliance solutions to FDA-regulated industries. With over 15 years of experience, our team of experts has helped hundreds of companies achieve and maintain regulatory compliance.</p>
+                            <p>We understand that compliance is not just about meeting regulations – it's about ensuring product quality, patient safety, and business success. Our training programs are designed to provide practical, actionable knowledge that your team can apply immediately.</p>
+                            <p>Our approach combines regulatory expertise with real-world industry experience, ensuring that our training is not only theoretically sound but also practically relevant to your daily operations.</p>
+                            <a href="#" class="btn" data-page="contact">Get In Touch</a>
+                        </div>
+                        
+                        <div class="about-image">
+                            <div style="width:100%; height:300px; background-color:#0a3d6d; display:flex; align-items:center; justify-content:center; color:white; font-size:24px;">
+                                CaliGMP Institute
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Values Section -->
+            <section class="values-section">
+                <div class="container">
+                    <h2 class="section-title">Our Core Values</h2>
+                    
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3>Excellence</h3>
+                            <p>We strive for excellence in everything we do, from course development to delivery and follow-up support.</p>
+                        </div>
+                        
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h3>Integrity</h3>
+                            <p>We operate with the highest ethical standards, ensuring transparency and honesty in all our interactions.</p>
+                        </div>
+                        
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Collaboration</h3>
+                            <p>We work closely with our clients to understand their unique challenges and develop customized solutions.</p>
+                        </div>
+                        
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h3>Innovation</h3>
+                            <p>We continuously update our curriculum to reflect the latest regulatory changes and industry best practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Expertise Section -->
+            <section class="expertise-section">
+                <div class="container">
+                    <h2 class="section-title">Our Areas of Expertise</h2>
+                    
+                    <div class="expertise-list">
+                        <ul>
+                            <li>Current Good Manufacturing Practice (cGMP) Training</li>
+                            <li>Process Validation and Equipment Qualification</li>
+                            <li>Quality Management Systems Implementation</li>
+                            <li>FDA Inspection Readiness and Mock Audits</li>
+                            <li>Documentation Practices and Record Keeping</li>
+                            <li>Cleaning Validation and Sanitation Programs</li>
+                            <li>Aseptic Processing and Sterile Manufacturing</li>
+                            <li>Risk Management and Quality Risk Assessment</li>
+                            <li>Data Integrity and ALCOA Principles</li>
+                            <li>Regulatory Submission Support</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section">
+                <div class="container">
+                    <h2>Ready to Enhance Your Compliance Training?</h2>
+                    <p>Contact us today to discuss how our training programs can help your team achieve cGMP compliance excellence.</p>
+                    <a href="#" class="btn" data-page="contact">Schedule a Consultation</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Us Page -->
+        <div id="contact-page" class="page-content">
+            <!-- Contact Hero -->
+            <section class="about-hero">
+                <div class="container">
+                    <h1>Contact CaliGMP Institute</h1>
+                    <p class="hero-subtitle">Get in touch with our team to discuss your training needs and compliance challenges</p>
+                </div>
+            </section>
+
+            <!-- Contact Form & Info -->
+            <section>
+                <div class="container">
+                    <div class="contact-container">
+                        <div class="contact-info">
+                            <h3>Get In Touch</h3>
+                            <p>Reach out to us for information about our training programs, customized corporate training, or any questions about cGMP compliance.</p>
+                            
+                            <div class="contact-detail">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>institutegmp@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4>Location</h4>
+                                    <p>3400 Inland Empire<br>Blvd #101, Ontario,<br>CA 91764</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <div class="contact-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4>Business Hours</h4>
+                                    <p>Monday - Friday: 8:00 AM - 6:00 PM PST<br>Saturday: 9:00 AM - 1:00 PM PST<br>Sunday: Closed</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-form">
+                            <h2>Send Us a Message</h2>
+                            <div id="formFeedback" class="form-feedback"></div>
+                            <form id="contactForm">
+                                <div class="form-group">
+                                    <label for="name">Full Name *</label>
+                                    <input type="text" id="name" name="user_name" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="user_email" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="company">Company</label>
+                                    <input type="text" id="company" name="user_company">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="industry">Industry</label>
+                                    <select id="industry" name="user_industry">
+                                        <option value="">Select Industry</option>
+                                        <option value="pharmaceutical">Pharmaceutical</option>
+                                        <option value="biotech">Biotechnology</option>
+                                        <option value="medical-device">Medical Device</option>
+                                        <option value="radiopharmaceutical">Radiopharmaceutical</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="training-interest">Training Interest</label>
+                                    <select id="training-interest" name="user_training_interest">
+                                        <option value="">Select Program</option>
+                                        <option value="cgmp-fundamentals">cGMP Fundamentals</option>
+                                        <option value="validation">Validation & Qualification</option>
+                                        <option value="quality-systems">Quality Systems</option>
+                                        <option value="inspection-readiness">FDA Inspection Readiness</option>
+                                        <option value="custom">Custom Corporate Training</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message">Message *</label>
+                                    <textarea id="message" name="user_message" rows="5" required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn" id="submitBtn">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Consultation CTA -->
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">Schedule a Free Consultation</h2>
+                    <p class="section-subtitle">We'll discuss your training goals and show how our tailored solutions can help your team achieve cGMP compliance excellence.</p>
+                    
+                    <div style="text-align: center; margin-top: 40px;">
+                        <a href="#" class="btn" data-page="contact" style="padding: 16px 40px; font-size: 18px;">Book Your Consultation Today</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- UPDATED: Enhanced Footer with logo image instead of C icon -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="CaliGMP-Logo1.png" alt="CaliGMP Institute" class="footer-logo-image">
+                        CaliGMP Institute
+                    </div>
+                    <p class="footer-about">Leading cGMP training and education for FDA-regulated industries since 2010. We empower professionals with the knowledge and skills to achieve compliance excellence.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" data-page="home">
+                            <i class="fas fa-chevron-right"></i>Home
+                        </a></li>
+                        <li><a href="#" data-page="about">
+                            <i class="fas fa-chevron-right"></i>About Us
+                        </a></li>
+                        <li><a href="#" data-page="contact">
+                            <i class="fas fa-chevron-right"></i>Contact Us
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-envelope"></i> institutegmp@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 3400 Inland Empire Blvd #101, Ontario, CA 91764</p>
+                    <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 6:00 PM PST</p>
+                    
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 CaliGMP Institute. All rights reserved. | Designed for cGMP compliance training and education</p>
+                <p style="margin-top: 10px; font-size: 12px; opacity: 0.7;">Committed to excellence in regulatory training since 2010</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Page Navigation with URL Hash Support
+        const navLinks = document.querySelectorAll('.nav-link, .logo, .btn[data-page], .footer-links a[data-page]');
+        const pageContents = document.querySelectorAll('.page-content');
+
+        function showPage(pageId) {
+            // Hide all pages
+            pageContents.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const activePage = document.getElementById(pageId);
+            activePage.classList.add('active');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Set active class on corresponding nav link
+            const activeNav = document.querySelector(`.nav-link[data-page="${pageId.replace('-page', '')}"]`);
+            if (activeNav) {
+                activeNav.classList.add('active');
+            }
+            
+            // Update URL hash
+            const pageName = pageId.replace('-page', '');
+            window.history.pushState({ page: pageName }, '', `#${pageName}`);
+            
+            // Update mobile menu if open
+            const navLinksEl = document.getElementById('navLinks');
+            if (navLinksEl.classList.contains('active')) {
+                navLinksEl.classList.remove('active');
+                const menuBtnIcon = document.querySelector('#mobileMenuBtn i');
+                menuBtnIcon.classList.remove('fa-times');
+                menuBtnIcon.classList.add('fa-bars');
+            }
+        }
+
+        // Handle initial page load based on hash
+        function loadPageFromHash() {
+            const hash = window.location.hash.substring(1); // Remove the #
+            const validPages = ['home', 'about', 'contact'];
+            
+            if (hash && validPages.includes(hash)) {
+                showPage(hash + '-page');
+            } else {
+                // Default to home page
+                showPage('home-page');
+                // Update URL hash for home page
+                window.history.replaceState({ page: 'home' }, '', '#home');
+            }
+        }
+
+        // Add click event listeners to navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const page = this.getAttribute('data-page');
+                if (page) {
+                    // Show the page
+                    showPage(page + '-page');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                }
+            });
+        });
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', function(event) {
+            // Load page based on current hash
+            const hash = window.location.hash.substring(1);
+            const validPages = ['home', 'about', 'contact'];
+            
+            if (hash && validPages.includes(hash)) {
+                showPage(hash + '-page');
+            } else {
+                showPage('home-page');
+            }
+        });
+
+        // EmailJS Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const formFeedback = document.getElementById('formFeedback');
+            
+            // Disable submit button and show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            
+            // Clear any previous feedback
+            formFeedback.className = 'form-feedback';
+            formFeedback.textContent = '';
+            
+            // Send email using EmailJS
+            emailjs.sendForm('service_2c3gcdh', 'template_fgjwngn', this)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    
+                    // Show success message
+                    formFeedback.className = 'form-feedback success';
+                    formFeedback.textContent = `Thank you! Your message has been sent successfully. We will contact you shortly.`;
+                    
+                    // Reset form
+                    document.getElementById('contactForm').reset();
+                    
+                    // Reset button
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                    
+                    // Scroll to feedback message
+                    formFeedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    
+                    // Show error message
+                    formFeedback.className = 'form-feedback error';
+                    formFeedback.textContent = `Sorry, there was an error sending your message. Please try again or contact us directly at institutegmp@gmail.com`;
+                    
+                    // Reset button
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                    
+                    // Scroll to feedback message
+                    formFeedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const navLinks = document.getElementById('navLinks');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            
+            if (navLinks.classList.contains('active') && 
+                !navLinks.contains(e.target) && 
+                !mobileMenuBtn.contains(e.target)) {
+                
+                navLinks.classList.remove('active');
+                const menuBtnIcon = mobileMenuBtn.querySelector('i');
+                menuBtnIcon.classList.remove('fa-times');
+                menuBtnIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Initialize page on load
+        window.addEventListener('DOMContentLoaded', function() {
+            loadPageFromHash();
+        });
+    </script>
+</body>
+</html>
